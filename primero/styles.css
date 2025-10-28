@@ -1,0 +1,213 @@
+/* VARIABLES Y RESET BÁSICO */
+:root {
+    --color-principal: #2E8B57; /* Verde Marino (Ecología) */
+    --color-secundario: #4682B4; /* Azul Acero (Claridad) */
+    --color-fondo: #f4f7f6; /* Fondo Suave */
+    --color-texto: #333;
+    --sombra-card: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--color-texto);
+    background-color: #fff;
+}
+
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* --- ESTILOS DE TIPOGRAFÍA --- */
+h1 {
+    font-size: 3.5rem;
+    color: var(--color-principal);
+    margin-bottom: 10px;
+}
+h2 {
+    font-size: 2.2rem;
+    color: var(--color-secundario);
+    text-align: center;
+    margin-bottom: 30px;
+}
+h3 {
+    color: var(--color-principal);
+    margin-bottom: 10px;
+}
+.subtitulo {
+    text-align: center;
+    font-size: 1.15rem;
+    color: #555;
+    margin-bottom: 40px;
+}
+.bg-claro {
+    background-color: var(--color-fondo);
+}
+
+/* --- HEADER Y NAVEGACIÓN --- */
+header {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--sombra-card);
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+nav a:hover {
+    color: #ffd700; /* Amarillo para resaltar */
+}
+
+/* --- SECCIÓN HERO (Principal) --- */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('ruta/a/fondo-hero.jpg'); /* Reemplazar */
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 80px 20px 40px;
+}
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+.btn-principal {
+    display: inline-block;
+    background-color: var(--color-secundario);
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+.btn-principal:hover {
+    background-color: #386fa4;
+}
+
+/* --- GRID DE CAUSAS (Diseño llamativo) --- */
+.cards-grid {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: var(--sombra-card);
+    flex-basis: calc(33% - 20px); /* 3 columnas en desktop */
+    min-width: 280px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* --- CONSECUENCIAS Y BENEFICIOS (Columnas) --- */
+#consecuencias-beneficios {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.col-50 {
+    flex-basis: calc(50% - 20px);
+    min-width: 300px;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: var(--color-fondo);
+}
+.col-50 h2 {
+    text-align: left;
+    margin-bottom: 15px;
+}
+.col-50 ul {
+    list-style: disc;
+    padding-left: 20px;
+}
+.col-50 li {
+    margin-bottom: 8px;
+}
+
+/* --- ESTILOS PARA IMÁGENES (AUMENTADO EL TAMAÑO) --- */
+.imagen-display {
+    display: block; /* Para que ocupen su propio espacio */
+    object-fit: cover; /* Para que la imagen cubra el espacio sin distorsionarse */
+    border-radius: 5px;
+    margin: 20px auto;
+    max-width: 100%; /* Asegura que no se desborden en dispositivos pequeños */
+}
+.imagen-display.largo {
+    height: 400px; /* Aumentado de 300px a 400px */
+    width: 95%;   /* Aumentado de 90% a 95% */
+}
+.imagen-display.small {
+    height: 150px; /* Aumentado de 100px a 150px */
+    width: 150px;  /* Aumentado de 100px a 150px */
+    margin: 25px auto; /* Un poco más de margen también */
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9rem;
+}
+
+/* --- RESPONSIVE DESIGN (Móviles) --- */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    h2 {
+        font-size: 1.8rem;
+    }
+    header {
+        flex-direction: column;
+    }
+    nav {
+        margin-top: 10px;
+    }
+    nav a {
+        margin: 0 10px;
+    }
+    .cards-grid {
+        flex-direction: column;
+    }
+    .col-50 {
+        flex-basis: 100%;
+    }
+    .imagen-display.largo {
+        height: 300px; /* Ajuste para móviles si 400px es mucho */
+    }
+    .imagen-display.small {
+        height: 120px; /* Ajuste para móviles */
+        width: 120px;
+    }
+}
